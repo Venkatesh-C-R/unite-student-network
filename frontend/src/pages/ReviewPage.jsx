@@ -226,7 +226,7 @@ export default function ReviewPage() {
     <div className="space-y-8">
       <section>
         <h1 className="font-display text-3xl font-bold sm:text-4xl">
-          Review <span className="text-gradient">claims</span>
+          Review claims
         </h1>
         <p className="mt-1 max-w-2xl text-muted">
           Check each result against its proof. Approving a union claim adds the points to every union in the team; a solo claim adds them to that student on the solo

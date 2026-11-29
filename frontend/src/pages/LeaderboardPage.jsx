@@ -91,24 +91,11 @@ export default function LeaderboardPage() {
   return (
     <div className="space-y-10">
       <section className="text-center">
-        <span className="glass mb-3 inline-flex items-center gap-2 rounded-full px-4 py-1 text-xs font-semibold tracking-widest text-violet-600 uppercase dark:text-violet-300">
-          <Trophy size={14} /> {solo ? 'Solo leaderboard' : 'Union leaderboard'}
-        </span>
-        <h1 className="font-display text-3xl font-bold sm:text-5xl">
-          {solo ? (
-            <>
-              Students who <span className="text-gradient">stand out</span>
-            </>
-          ) : (
-            <>
-              Teams that <span className="text-gradient">win together</span>
-            </>
-          )}
-        </h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Leaderboard</h1>
         <p className="mx-auto mt-2 max-w-xl text-muted">
           {solo
-            ? 'Students are ranked by the verified points of events they took part in on their own. These points do not count for unions.'
-            : 'Unions are ranked by verified points. Only results approved by faculty count.'}
+            ? 'Students ranked by verified solo points.'
+            : 'Unions ranked by points verified by faculty.'}
         </p>
         <div role="tablist" aria-label="Leaderboard" className="glass mt-5 inline-flex rounded-full p-1">
           {KINDS.map(([key, label, Icon]) => (

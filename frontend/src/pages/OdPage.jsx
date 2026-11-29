@@ -346,33 +346,14 @@ function StudentOd() {
   const count = (s) => (requests || []).filter((r) => r.status === s).length
   return (
     <div className="space-y-8">
-      <section className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
-        <div className="bg-gradient-brand pointer-events-none absolute -right-20 -bottom-24 h-64 w-64 rounded-full opacity-25 blur-3xl" />
-        <div className="relative flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <h1 className="font-display text-3xl font-bold sm:text-4xl">
-              On-duty <span className="text-gradient">requests</span>
-            </h1>
-            <p className="mt-1 max-w-xl text-muted">
-              Upload your OD letter and send it to your HOD, tutor or other faculty by email. It is approved once every one of them accepts.
-            </p>
-          </div>
-          <button onClick={() => setOpen(true)} className={btn.primary}>
-            <Plus size={17} /> Request OD
-          </button>
+      <section className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <h1 className="font-display text-3xl font-bold sm:text-4xl">OD requests</h1>
+          <p className="mt-1 max-w-xl text-muted">Send your OD letter to faculty. It is approved once all of them accept.</p>
         </div>
-        <dl className="relative mt-6 grid grid-cols-3 gap-3">
-          {[
-            ['Waiting', count('pending'), 'text-amber-500'],
-            ['Approved', count('approved'), 'text-emerald-500'],
-            ['Rejected', count('rejected'), 'text-rose-400'],
-          ].map(([label, n, cls]) => (
-            <div key={label} className="rounded-2xl bg-violet-500/10 p-3 sm:p-4">
-              <dt className="text-xs text-muted">{label}</dt>
-              <dd className={`mt-1 font-display text-2xl font-bold ${cls}`}>{requests ? n : '–'}</dd>
-            </div>
-          ))}
-        </dl>
+        <button onClick={() => setOpen(true)} className={btn.primary}>
+          <Plus size={17} /> Request OD
+        </button>
       </section>
 
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Status">
@@ -382,9 +363,11 @@ function StudentOd() {
             role="tab"
             aria-selected={filter === key}
             onClick={() => setFilter(key)}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition ${filter === key ? 'bg-gradient-brand text-white' : 'glass text-muted hover:text-ink'}`}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition ${filter === key ? 'bg-gradient-brand text-white' : 'glass text-muted hover:text-ink'}`}
           >
             {label}
+            {/* Count beside each status, so no separate summary boxes are needed */}
+            {requests && key !== 'all' && count(key) > 0 && <span className={`tabular-nums ${filter === key ? 'text-white/80' : 'text-muted'}`}>{count(key)}</span>}
           </button>
         ))}
       </div>
@@ -525,7 +508,7 @@ function FacultyOd() {
     <div className="space-y-8">
       <section>
         <h1 className="font-display text-3xl font-bold sm:text-4xl">
-          OD <span className="text-gradient">requests</span>
+          OD requests
         </h1>
         <p className="mt-1 max-w-2xl text-muted">
           Requests students sent to your email. Check the letter, then approve or reject. An OD is granted only when everyone it was sent to approves.

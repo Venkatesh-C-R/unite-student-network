@@ -6,7 +6,6 @@ import { api } from '../api'
 import { Avatar, Dialog, Empty, ProgrammeChip, Skeleton } from '../components/app/kit'
 import { useAuth, useToast } from '../context'
 import { timeAgo } from '../lib/format'
-import { programmeColor } from '../lib/programme'
 import { btn, input } from '../lib/styles'
 
 const MAX_INTERESTS = 15
@@ -221,7 +220,7 @@ function PersonRow({ person, children }) {
   return (
     <li className="glass flex items-center gap-3 rounded-2xl p-3">
       <Link to={`/students/${person.userId ?? person.id}`} className="flex min-w-0 flex-1 items-center gap-3">
-        <Avatar name={person.name} size={42} color={person.programmeId ? programmeColor(person.programmeId) : undefined} />
+        <Avatar name={person.name} size={42} />
         <span className="min-w-0">
           <span className="block truncate font-semibold">{person.name}</span>
           <span className="block truncate text-xs text-muted">
@@ -441,10 +440,9 @@ export default function ProfilePage() {
     <div className="space-y-8">
       {/* Header */}
       <section className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
-        <div className="bg-gradient-brand pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full opacity-25 blur-3xl" />
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
           <div className="bg-gradient-brand w-fit rounded-full p-[3px]">
-            <Avatar name={user.name} size={88} color={user.programmeId ? programmeColor(user.programmeId) : undefined} />
+            <Avatar name={user.name} size={88} />
           </div>
           <div className="min-w-0 flex-1">
             <h1 className="font-display text-3xl font-bold break-words">{user.name}</h1>
