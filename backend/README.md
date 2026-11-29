@@ -9,7 +9,7 @@ brew services start mysql      # MySQL must be running
 cp .env.example .env           # then fill it in (see Settings below)
 npm install
 npm run db:setup               # creates tables, loads the 44 programmes, upgrades an older database (safe to re-run)
-npm run dev                    # http://localhost:4000, restarts on file changes
+npm run dev                    # http://127.0.0.1:4000, restarts on file changes
 npm test                       # 49 integration tests against the unite_test database (.env.test)
 npm run seed:demo              # optional: demo students, groups, a poll, points, solo claims and OD requests (dev database only)
 ```

@@ -147,7 +147,7 @@ sudo -u unite node --env-file=.env scripts/create-staff.js --email <admin email>
 ```bash
 sudo cp /opt/unite/deploy/unite-api.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now unite-api
-curl -s localhost:4000/api/health          # {"ok":true}
+curl -s 127.0.0.1:4000/api/health          # {"ok":true}
 
 sudo cp /opt/unite/deploy/nginx-security-headers.conf /etc/nginx/snippets/unite-security-headers.conf
 sudo cp /opt/unite/deploy/nginx-unite.conf /etc/nginx/sites-available/unite

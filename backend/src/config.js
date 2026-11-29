@@ -11,6 +11,9 @@ export const config = {
   env,
   isProd: env === 'production',
   port: Number(process.env.PORT || 4000),
+  // The API only accepts connections from this machine (nginx in production, Vite in development).
+  // Set HOST=0.0.0.0 only if something on another machine must reach it directly.
+  host: process.env.HOST || '127.0.0.1',
   appOrigin: process.env.APP_ORIGIN || 'http://localhost:5173',
   sessionSecret: required('SESSION_SECRET'),
   // A sign-in lasts until the user logs out; this is how long an unused device stays signed in

@@ -7,7 +7,7 @@ OPEN_URL="$URL/?intro"
 
 up() { curl -s -o /dev/null "$1" }
 
-if up "$URL" && up "http://localhost:4000/api/auth/me"; then
+if up "$URL" && up "http://127.0.0.1:4000/api/auth/me"; then
   echo "UNITE is already running. Opening $URL"
   open "$OPEN_URL"
   exit 0
@@ -24,7 +24,7 @@ WEB=$!
 trap 'echo "Stopping UNITE..."; kill $API $WEB 2>/dev/null; exit 0' INT TERM HUP EXIT
 
 for i in {1..60}; do
-  up "$URL" && up "http://localhost:4000/api/auth/me" && break
+  up "$URL" && up "http://127.0.0.1:4000/api/auth/me" && break
   sleep 1
 done
 
