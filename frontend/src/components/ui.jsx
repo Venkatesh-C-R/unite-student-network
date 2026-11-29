@@ -47,7 +47,7 @@ export function Reveal({ children, delay = 0, y = 32, className = '' }) {
 export function SectionHeading({ title, children }) {
   return (
     <Reveal className="mx-auto mb-14 max-w-3xl text-center">
-      <h2 className="font-display text-3xl font-bold leading-tight sm:text-5xl">{title}</h2>
+      <h2 className="font-display text-3xl font-bold leading-tight text-balance sm:text-4xl">{title}</h2>
       {children && <p className="mt-4 text-base text-muted sm:text-lg">{children}</p>}
     </Reveal>
   )

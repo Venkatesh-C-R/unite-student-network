@@ -15,7 +15,7 @@ export default function Team() {
   return (
     <section id="team" className="relative px-5 py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading title={<>The people <span className="text-gradient">behind UNITE</span></>}>
+        <SectionHeading title="The team">
           MCA, Department of Computer Applications, PSG College of Technology · 26MX17 Web Application Development ·
           2026–2027
         </SectionHeading>
@@ -40,7 +40,7 @@ export default function Team() {
               <GraduationCap size={26} />
             </span>
             <div>
-              <p className="text-xs font-semibold tracking-widest text-muted uppercase">Faculty guide</p>
+              <p className="text-sm text-muted">Faculty guide</p>
               <p className="font-display text-lg font-semibold">Dr. V. Umarani</p>
             </div>
           </div>

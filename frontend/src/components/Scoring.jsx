@@ -189,7 +189,7 @@ export default function Scoring() {
   return (
     <section id="scoring" className="relative px-5 py-28">
       <div className="relative mx-auto max-w-6xl">
-        <SectionHeading title={<>Fair points, <span className="text-gradient">verified</span> wins</>}>
+        <SectionHeading title="Fair points, verified wins">
           1st place earns 100 base points, down to 10 for taking part. The host institution then multiplies it.
         </SectionHeading>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
