@@ -22,6 +22,20 @@ test('only PSG roll-number emails can sign up', async () => {
   assert.equal(res.body.error, 'email_not_allowed')
 })
 
+test('a staff account at psgias.ac.in can sign in, but that address cannot sign up as a student', async () => {
+  assert.ok(config.staffEmail.test('director@psgias.ac.in'))
+  assert.ok(!config.staffEmail.test('someone@gmail.com'))
+  const email = 'director@psgias.ac.in'
+  const signup = await agent(app).post('/api/auth/otp').send({ email, purpose: 'signup' })
+  assert.equal(signup.body.error, 'email_not_allowed')
+
+  await pool.query(`INSERT INTO user_account (email, name, role) VALUES (?, 'Dr. J. Kanchana', 'faculty')`, [email])
+  const a = agent(app)
+  await loginByCode(a, email)
+  const me = await a.get('/api/auth/me')
+  assert.equal(me.body.user.role, 'faculty')
+})
+
 test('sign up with a code, then sign out and back in with a new code', async () => {
   const a = agent(app)
   const email = '26mx354@psgtech.ac.in'
