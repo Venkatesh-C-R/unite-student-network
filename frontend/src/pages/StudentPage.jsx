@@ -5,7 +5,6 @@ import { api } from '../api'
 import FriendButton from '../components/app/FriendButton'
 import { Avatar, Dialog, Empty, ProgrammeChip, Skeleton } from '../components/app/kit'
 import { useAuth, useToast } from '../context'
-import { programmeColor } from '../lib/programme'
 import { btn, input } from '../lib/styles'
 
 function hostOf(url) {
@@ -88,10 +87,9 @@ export default function StudentPage() {
       </button>
 
       <section className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
-        <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full opacity-30 blur-3xl" style={{ background: programmeColor(profile.programmeId ?? 0) }} />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="bg-gradient-brand w-fit rounded-full p-[3px]">
-            <Avatar name={profile.name} size={92} color={profile.programmeId ? programmeColor(profile.programmeId) : undefined} />
+            <Avatar name={profile.name} size={92} />
           </div>
           <div className="min-w-0 flex-1">
             <h1 className="font-display text-3xl font-bold break-words">{profile.name}</h1>

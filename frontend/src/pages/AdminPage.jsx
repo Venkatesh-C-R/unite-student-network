@@ -7,7 +7,6 @@ import { Avatar, Dialog, Empty, Skeleton } from '../components/app/kit'
 import { useAuth, useToast } from '../context'
 import { claimRef } from '../lib/claims'
 import { timeAgo } from '../lib/format'
-import { programmeColor } from '../lib/programme'
 import { btn, input } from '../lib/styles'
 
 const ROLE_STYLE = {
@@ -269,7 +268,7 @@ function UsersTab({ onChanged }) {
               return (
                 <li key={u.id} className={`glass flex flex-col gap-3 rounded-2xl p-4 md:flex-row md:items-center ${u.isActive ? '' : 'opacity-75'}`}>
                   <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <Avatar name={u.name} size={42} color={!u.isActive ? '#64748b' : u.programmeId ? programmeColor(u.programmeId) : undefined} />
+                    <Avatar name={u.name} size={42} color={!u.isActive ? '#64748b' : undefined} />
                     <div className="min-w-0">
                       <p className="flex flex-wrap items-center gap-2 font-semibold">
                         {u.name} {isMe && <span className="text-xs font-normal text-muted">(you)</span>}
@@ -575,7 +574,7 @@ export default function AdminPage() {
     <div className="space-y-8">
       <section>
         <h1 className="font-display text-3xl font-bold sm:text-4xl">
-          Admin <span className="text-gradient">console</span>
+          Admin
         </h1>
         <p className="mt-1 text-muted">Handle reports, manage roles, review activity and keep UNITE safe.</p>
       </section>

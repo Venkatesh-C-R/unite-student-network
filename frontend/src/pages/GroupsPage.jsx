@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Clock, Compass, Crown, Shield, Inbox, Plus, Search, Sparkles, Trophy, Users, X } from 'lucide-react'
+import { Clock, Compass, Crown, Shield, Plus, Search, Sparkles, Trophy, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { api } from '../api'
@@ -11,11 +11,12 @@ import { formatPoints, timeAgo } from '../lib/format'
 import { btn, input } from '../lib/styles'
 
 const MAX = 6
+const IN_UNION = 'in-union'
 
 // Why can't I ask to join this group? (null = I can)
 function blocker(group, user, inUnion) {
   if (group.myRole) return 'You’re a member'
-  if (inUnion) return 'You’re already in a union'
+  if (inUnion) return IN_UNION
   if (group.memberCount >= MAX) return 'Union is full'
   if (group.programmes?.some((p) => p.id === user.programmeId)) return 'Your programme is taken'
   return null
@@ -49,11 +50,11 @@ function GroupCard({ group, footer, index = 0 }) {
       </div>
       <div className="pointer-events-none relative mt-4 flex flex-wrap gap-1.5">
         {group.programmes?.map((p) => <ProgrammeChip key={p.id} {...p} />)}
-        {Array.from({ length: MAX - (group.programmes?.length || 0) }, (_, i) => (
-          <span key={i} className="rounded-full border border-dashed border-line px-2.5 py-0.5 text-xs text-muted/70">
-            open
+        {MAX - (group.programmes?.length || 0) > 0 && (
+          <span className="rounded-full border border-dashed border-line px-2.5 py-0.5 text-xs text-muted">
+            {MAX - (group.programmes?.length || 0)} open
           </span>
-        ))}
+        )}
       </div>
       <div className="pointer-events-none relative mt-4 flex items-center justify-between border-t border-line pt-4 text-sm">
         <span className="flex items-center gap-2 text-muted">
@@ -190,8 +191,6 @@ export default function GroupsPage() {
 
   const pendingByGroup = new Map((mine?.pendingRequests || []).map((r) => [r.groupId, r]))
   const firstName = user.name.split(' ')[0]
-  const ownerInbox = (mine?.groups || []).reduce((s, g) => s + (g.pendingJoinRequests || 0), 0)
-  const totalPoints = (mine?.groups || []).reduce((s, g) => s + Number(g.points), 0)
 
   async function requestJoin(group) {
     setBusyId(group.id)
@@ -222,44 +221,20 @@ export default function GroupsPage() {
   return (
     <div className="space-y-12">
       {/* Header */}
-      <section className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
-        <div className="bg-gradient-brand pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full opacity-25 blur-3xl" />
-        <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="text-sm text-muted">Welcome back,</p>
-            <h1 className="font-display text-3xl font-bold sm:text-4xl">
-              Hi, <span className="text-gradient">{firstName}</span>
-            </h1>
-            {user.programmeName && <ProgrammeChip id={user.programmeId} level={user.programmeLevel} name={user.programmeName} className="mt-3" />}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {isStudent && mine?.groups.length === 0 && (
-              <>
-                <button onClick={() => setCreating(true)} className={btn.primary}>
-                  <Plus size={17} /> Create union
-                </button>
-                <a href="#explore" className={btn.ghost}>
-                  <Compass size={17} /> Explore unions
-                </a>
-              </>
-            )}
-          </div>
+      <section className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <h1 className="font-display text-3xl font-bold sm:text-4xl">Hi, {firstName}</h1>
+          {user.programmeName && <ProgrammeChip id={user.programmeId} level={user.programmeLevel} name={user.programmeName} className="mt-2" />}
         </div>
-        {isStudent && (
-          <dl className="relative mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {[
-              ['My union', mine ? mine.groups[0]?.name || 'None yet' : '–', Users],
-              ['Requests to review', mine ? ownerInbox : '–', Inbox],
-              ['Points (my union)', mine ? formatPoints(totalPoints) : '–', Trophy],
-            ].map(([label, value, Icon], i) => (
-              <div key={label} className={`min-w-0 rounded-2xl bg-violet-500/10 p-3 sm:p-4 ${i === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
-                <dt className="flex items-start gap-1.5 text-xs leading-snug text-muted">
-                  <Icon size={13} className="mt-0.5 shrink-0" /> {label}
-                </dt>
-                <dd className="mt-1 truncate font-display text-2xl font-bold" title={String(value)}>{value}</dd>
-              </div>
-            ))}
-          </dl>
+        {isStudent && mine?.groups.length === 0 && (
+          <div className="flex flex-wrap gap-2">
+            <button onClick={() => setCreating(true)} className={btn.primary}>
+              <Plus size={17} /> Create union
+            </button>
+            <a href="#explore" className={btn.ghost}>
+              <Compass size={17} /> Explore unions
+            </a>
+          </div>
         )}
       </section>
 
@@ -361,7 +336,7 @@ export default function GroupsPage() {
               Explore unions
             </h2>
             <p className="text-sm text-muted">
-              {isStudent ? 'Ask to join a union that still needs your programme.' : 'Browse every union. Only students can create or join one.'}
+              {!isStudent ? 'Only students can create or join a union.' : mine?.groups.length ? 'You can be in one union at a time.' : 'Ask to join one that still needs your programme.'}
             </p>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -388,7 +363,7 @@ export default function GroupsPage() {
         ) : explore.length === 0 ? (
           isStudent ? (
             <Empty icon={Compass} title={query ? 'No unions match that name' : 'No open unions right now'} action={<button onClick={() => setCreating(true)} className={btn.primary}><Plus size={17} /> Start one</button>}>
-              {openOnly ? 'Try turning off “Has room for my programme”, or create a new union.' : 'Be the first to create one.'}
+              {openOnly ? 'Try turning off “Has room for my programme”.' : 'Be the first to create one.'}
             </Empty>
           ) : (
             <Empty icon={Compass} title={query ? 'No unions match that name' : 'No unions yet'}>
@@ -415,7 +390,7 @@ export default function GroupsPage() {
                         <Clock size={16} className="text-amber-500" /> Requested · Cancel
                       </button>
                     ) : reason ? (
-                      <p className="rounded-full border border-line py-2.5 text-center text-sm text-muted">{reason}</p>
+                      reason === IN_UNION ? null : <p className="text-sm text-muted">{reason}</p>
                     ) : (
                       <button onClick={() => requestJoin(g)} disabled={busyId === g.id} className={`${btn.primary} w-full`}>
                         {busyId === g.id ? 'Sending…' : 'Ask to join'}

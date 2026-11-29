@@ -7,7 +7,7 @@ import { useAuth, useToast } from '../context'
 import { Avatar, Dialog, Empty, ProgrammeChip, Skeleton, SlotDots } from '../components/app/kit'
 import { formatPoints, timeAgo } from '../lib/format'
 import { btn, input } from '../lib/styles'
-import { programmeColor, shortProgramme } from '../lib/programme'
+import { shortProgramme } from '../lib/programme'
 
 // ---------- Polls ----------
 function PollCard({ poll, onVote, busy }) {
@@ -313,7 +313,6 @@ export default function GroupDetail() {
 
       {/* Header */}
       <section className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
-        <div className="bg-gradient-brand pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full opacity-20 blur-3xl" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -420,7 +419,7 @@ export default function GroupDetail() {
                     exit={{ opacity: 0, scale: 0.9 }}
                     className="flex items-center gap-3 rounded-2xl border border-line bg-surface-strong p-3"
                   >
-                    <Avatar name={m.name} size={44} color={programmeColor(m.programmeId)} />
+                    <Avatar name={m.name} size={44} />
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-1.5 truncate font-semibold">
                         <Link to={`/students/${m.id}`} className="truncate hover:underline">

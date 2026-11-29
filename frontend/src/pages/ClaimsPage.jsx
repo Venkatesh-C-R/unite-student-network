@@ -560,6 +560,24 @@ export default function ClaimsPage() {
 
   return (
     <div className="space-y-8">
+      <section className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <h1 className="font-display text-3xl font-bold sm:text-4xl">Claims</h1>
+          <p className="mt-1 max-w-xl text-muted">
+            {solo ? 'Your own results. Verified points count on the solo leaderboard.' : 'Results with proof. Verified points go to your union.'}
+          </p>
+        </div>
+        {canSubmit ? (
+          <button onClick={() => setOpen(true)} className={btn.primary}>
+            <Plus size={17} /> {solo ? 'Submit a solo result' : 'Submit a result'}
+          </button>
+        ) : (
+          <p className="text-sm text-muted">Your union leader submits results.</p>
+        )}
+      </section>
+
+      {/* Union/solo switch and the status filters sit together under the heading */}
+      <div className="space-y-4">
       <div role="tablist" aria-label="Kind of claim" className="glass inline-flex rounded-full p-1">
         {KINDS.map(([key, label, Icon]) => (
           <button
@@ -577,41 +595,6 @@ export default function ClaimsPage() {
         ))}
       </div>
 
-      <section className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
-        <div className="bg-gradient-brand pointer-events-none absolute -right-20 -bottom-24 h-64 w-64 rounded-full opacity-25 blur-3xl" />
-        <div className="relative flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <h1 className="font-display text-3xl font-bold sm:text-4xl">
-              {solo ? 'Your solo' : 'Your'} <span className="text-gradient">achievements</span>
-            </h1>
-            <p className="mt-1 max-w-xl text-muted">
-              {solo
-                ? 'Took part in an event on your own? Submit your result with proof. Once faculty verify it, the points count for you on the solo leaderboard.'
-                : 'Won or took part in an event with your union? Submit the result with proof. Faculty verify it, then your union earns the points.'}
-            </p>
-          </div>
-          {canSubmit ? (
-            <button onClick={() => setOpen(true)} className={btn.primary}>
-              <Plus size={17} /> {solo ? 'Submit a solo result' : 'Submit a result'}
-            </button>
-          ) : (
-            <p className="max-w-56 text-sm text-muted">Only your union leader can submit a result for approval.</p>
-          )}
-        </div>
-        <dl className="relative mt-6 grid grid-cols-3 gap-3">
-          {[
-            ['Pending', count('pending'), 'text-amber-500'],
-            ['Verified', count('approved'), 'text-emerald-500'],
-            ['Not approved', count('rejected'), 'text-rose-400'],
-          ].map(([label, n, cls]) => (
-            <div key={label} className="rounded-2xl bg-violet-500/10 p-3 sm:p-4">
-              <dt className="text-xs text-muted">{label}</dt>
-              <dd className={`mt-1 font-display text-2xl font-bold ${cls}`}>{claims ? n : '–'}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Status">
         {FILTERS.map(([key, label]) => (
           <button
@@ -619,11 +602,14 @@ export default function ClaimsPage() {
             role="tab"
             aria-selected={filter === key}
             onClick={() => setFilter(key)}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition ${filter === key ? 'bg-gradient-brand text-white' : 'glass text-muted hover:text-ink'}`}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition ${filter === key ? 'bg-gradient-brand text-white' : 'glass text-muted hover:text-ink'}`}
           >
             {label}
+            {/* Count beside each status, so no separate summary boxes are needed */}
+            {claims && key !== 'all' && count(key) > 0 && <span className={`tabular-nums ${filter === key ? 'text-white/80' : 'text-muted'}`}>{count(key)}</span>}
           </button>
         ))}
+      </div>
       </div>
 
       {!claims ? (

@@ -6,7 +6,6 @@ import { api } from '../api'
 import FriendButton from '../components/app/FriendButton'
 import { Avatar, Empty, ProgrammeChip, Skeleton } from '../components/app/kit'
 import { useToast } from '../context'
-import { programmeColor } from '../lib/programme'
 import { btn, input } from '../lib/styles'
 
 function StudentCard({ student, highlight, onChange, index = 0, note }) {
@@ -19,7 +18,7 @@ function StudentCard({ student, highlight, onChange, index = 0, note }) {
       className="glass flex flex-col rounded-3xl p-5 transition-colors hover:border-violet-400/60"
     >
       <Link to={`/students/${student.id}`} className="flex items-center gap-3">
-        <Avatar name={student.name} size={48} color={programmeColor(student.programmeId)} />
+        <Avatar name={student.name} size={48} />
         <span className="min-w-0">
           <span className="block truncate font-display text-lg font-semibold">{student.name}</span>
           <span className="text-xs text-muted">Year {student.year}</span>
@@ -124,7 +123,7 @@ export default function DiscoverPage() {
     <div className="space-y-10">
       <section>
         <h1 className="font-display text-3xl font-bold sm:text-4xl">
-          Discover <span className="text-gradient">students</span>
+          Discover students
         </h1>
         <p className="mt-1 text-muted">Find people across PSG programmes who share your interests.</p>
 

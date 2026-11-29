@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../../api'
 import { formatPoints } from '../../lib/format'
-import { programmeColor } from '../../lib/programme'
 import { input } from '../../lib/styles'
 import { Avatar, ProgrammeChip, Skeleton, SlotDots } from './kit'
 
@@ -114,7 +113,7 @@ export default function UnionMembers({ group }) {
                   <tr key={m.id} className="border-b border-line transition-colors last:border-0 hover:bg-[var(--bg-2)]">
                     <td className="py-3 pr-2 pl-4 sm:px-5">
                       <div className="flex items-center gap-3">
-                        <Avatar name={m.name} size={38} color={programmeColor(m.programmeId)} />
+                        <Avatar name={m.name} size={38} />
                         <div className="min-w-0">
                           <p className="truncate font-semibold">{m.name}</p>
                           <p className="truncate text-xs text-muted">

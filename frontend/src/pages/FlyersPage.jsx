@@ -437,13 +437,8 @@ function Feed({ id }) {
       ) : (
         <section className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="glass mb-3 inline-flex items-center gap-2 rounded-full px-4 py-1 text-xs font-semibold tracking-widest text-violet-600 uppercase dark:text-violet-300">
-              <Megaphone size={14} /> Event flyers
-            </span>
-            <h1 className="font-display text-3xl font-bold sm:text-4xl">
-              Seen a poster? <span className="text-gradient">Spread the word.</span>
-            </h1>
-            <p className="mt-2 max-w-xl text-muted">Post a photo of any event flyer so every programme sees it. Like it, ask questions, and share it with your union.</p>
+            <h1 className="font-display text-3xl font-bold sm:text-4xl">Flyers</h1>
+            <p className="mt-1 max-w-xl text-muted">Event posters from across the campus.</p>
           </div>
           {postButton}
         </section>

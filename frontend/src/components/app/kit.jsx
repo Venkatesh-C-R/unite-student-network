@@ -4,6 +4,16 @@ import { useEffect } from 'react'
 import { programmeColor, shortProgramme } from '../../lib/programme'
 import { btn } from '../../lib/styles'
 
+// Deep tones from the poster palette; white initials stay readable (contrast above 4.5:1) on every one
+const AVATAR_COLORS = ['#9c1e1e', '#1f6f6b', '#8a5a12', '#2f3c7e', '#556b2f', '#6d2e46', '#a63d1c', '#3f5566', '#7a4e2d', '#4a6e8c']
+
+// The same name always gets the same colour, so people are easy to tell apart in a list
+function avatarColor(name = '') {
+  let h = 0
+  for (const ch of name) h = (h * 31 + ch.codePointAt(0)) >>> 0
+  return AVATAR_COLORS[h % AVATAR_COLORS.length]
+}
+
 export function Avatar({ name, size = 40, color }) {
   const initials = name
     .split(' ')
@@ -14,7 +24,7 @@ export function Avatar({ name, size = 40, color }) {
   return (
     <span
       className="grid shrink-0 place-items-center rounded-full font-display font-bold text-white"
-      style={{ width: size, height: size, fontSize: size * 0.36, background: color || 'linear-gradient(120deg,#9a1916,#BB2525,#d8a227)' }}
+      style={{ width: size, height: size, fontSize: size * 0.36, background: color || avatarColor(name) }}
       aria-hidden="true"
     >
       {initials}
