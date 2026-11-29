@@ -10,7 +10,7 @@ cp .env.example .env           # then fill it in (see Settings below)
 npm install
 npm run db:setup               # creates tables, loads the 44 programmes, upgrades an older database (safe to re-run)
 npm run dev                    # http://127.0.0.1:4000, restarts on file changes
-npm test                       # 49 integration tests against the unite_test database (.env.test)
+npm test                       # 56 integration tests against the unite_test database (.env.test)
 npm run seed:demo              # optional: demo students, groups, a poll, points, solo claims and OD requests (dev database only)
 ```
 
@@ -50,12 +50,12 @@ Copy `.env.example` to `.env` (and to `.env.test` with `DB_NAME=unite_test` for 
 | Joining | Request → leader or second in command approves; a student may be in only one union (unique key), and joining cancels their other requests and invites. The leader can also invite a student, who accepts or declines | `src/routes/groups.js` |
 | Leadership | Groups are called unions in the app. The creator is leader (`owner`); the leader can name one second in command (`deputy`), who can also approve join requests | `src/routes/groups.js` |
 | Leader leaves | Second in command becomes leader, else the longest-standing member; empty group is deleted | `src/routes/groups.js` |
-| Sign-up | Only `rollno@psgtech.ac.in`; emailed code (6 digits, 10 min, 5 tries) for both sign-up and sign-in; no passwords | `src/routes/auth.js`, `src/config.js` |
+| Sign-up | Only `rollno@psgtech.ac.in`; emailed code (6 digits, 10 min, 5 tries) for both sign-up and sign-in; no passwords. Staff accounts (made with `npm run staff`) may also be `@psgias.ac.in` | `src/routes/auth.js`, `src/config.js` |
 | Staying signed in | A sign-in lasts on that device until the user logs out; each visit renews it for 400 days (the longest a browser keeps a cookie) | `src/app.js` |
 | Sign-in limits | Every 15 minutes: 5 code requests and 10 code checks per email address, plus a loose per-IP cap (300 / 600) so a campus sharing one IP is never blocked | `src/routes/auth.js`, `src/config.js` |
 | Email failure | If no provider can send, the code is discarded and the student is told to try again in a few minutes | `src/lib/otp.js`, `src/lib/mailer.js` |
 | Email length | At most 30 characters (college emails are about 21), checked on the server, in the sign-in box and by `npm run staff` | `src/lib/validate.js` |
-| Flyers | Students and faculty post PNG/JPG flyer photos (≤ 10 MB, stored at most 2000 px on the long side); anyone signed in can like and comment; union members share with their union; the poster or an admin can delete | `src/routes/flyers.js` |
+| Flyers | Students and faculty post PNG/JPG flyer photos (≤ 10 MB, stored at most 2000 px on the long side) with a caption of up to 2000 characters whose links are clickable; the poster can edit the caption later; anyone signed in can like and comment; union members share with their union; the poster or an admin can delete | `src/routes/flyers.js` |
 | Points for multi-group teams | **Every** group in the event team gets the full points | `src/routes/achievements.js` |
 | Scoring | 100/70/50/45/…/15, participation 10; ×1.0 college, ×1.5 state, ×2.0 national | `src/lib/scoring.js` |
 | Below 10th | Submit as “participation” | `src/routes/achievements.js` |
@@ -84,7 +84,7 @@ All paths start with `/api`. Send `X-UNITE: 1` on every non-GET request.
 - **Review (faculty/admin):** `GET /review/achievements?status=&q=`, `POST /review/achievements/:id`, `GET /review/solo-claims?status=&q=`, `POST /review/solo-claims/:id`
 - **Leaderboards:** `GET /leaderboard` (unions), `GET /solo-leaderboard` (students)
 - **OD requests:** `POST /od` (multipart, field `letter`), `GET /od/mine`, `GET /od/inbox?view=waiting|done` (faculty), `POST /od/:id/decision`, `POST /od/:id/withdraw`, `GET /od/:id/letter`
-- **Flyers:** `GET /flyers?before=`, `GET /flyers/shared`, `POST /flyers` (multipart, field `image`), `GET /flyers/:id`, `GET /flyers/:id/image`, `POST/DELETE /flyers/:id/like`, `POST /flyers/:id/comments`, `DELETE /flyers/:id/comments/:commentId`, `POST /flyers/:id/share`, `DELETE /flyers/:id`
+- **Flyers:** `GET /flyers?before=`, `GET /flyers/shared`, `POST /flyers` (multipart, field `image`), `GET /flyers/:id`, `GET /flyers/:id/image`, `POST/DELETE /flyers/:id/like`, `POST /flyers/:id/comments`, `DELETE /flyers/:id/comments/:commentId`, `POST /flyers/:id/share`, `PATCH /flyers/:id` (author edits the caption, `{ details }`), `DELETE /flyers/:id`
 - **Notifications:** `GET /notifications`, `POST /notifications/read`
 - **Admin:** `GET /admin/stats`, `GET /admin/reports?status=`, `POST /admin/reports/:id/resolve`, `GET /admin/users?q=&role=&status=`, `POST /admin/users/:id/role`, `POST /admin/users/:id/active`, `GET /admin/activity?q=`, `POST /admin/claims/:id/reopen|withdraw`, `POST /admin/activity/:id/restore-member`
 
