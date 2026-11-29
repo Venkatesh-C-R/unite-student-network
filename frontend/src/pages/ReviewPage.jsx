@@ -225,13 +225,8 @@ export default function ReviewPage() {
   return (
     <div className="space-y-8">
       <section>
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">
-          Review claims
-        </h1>
-        <p className="mt-1 max-w-2xl text-muted">
-          Check each result against its proof. Approving a union claim adds the points to every union in the team; a solo claim adds them to that student on the solo
-          leaderboard. Rejecting needs a short reason the students will see.
-        </p>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Review claims</h1>
+        <p className="mt-1 max-w-2xl text-muted">Check each result against its proof. A rejection needs a reason the students will see.</p>
       </section>
 
       <div role="tablist" aria-label="Kind of claim" className="glass inline-flex rounded-full p-1">
