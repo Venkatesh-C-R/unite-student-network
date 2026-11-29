@@ -1,15 +1,18 @@
 import { motion } from 'framer-motion'
-import { ArrowLeft, CalendarDays, Check, ExternalLink, Heart, ImagePlus, Megaphone, MessageCircle, Send, Share2, Trash2, X } from 'lucide-react'
+import { ArrowLeft, CalendarDays, Check, ExternalLink, Heart, ImagePlus, Megaphone, MessageCircle, Pencil, Send, Share2, Trash2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { api } from '../api'
 import { Avatar, Dialog, Empty, Skeleton } from '../components/app/kit'
+import { Caption, LinkedText } from '../components/app/LinkedText'
 import { useAuth, useToast } from '../context'
 import { timeAgo } from '../lib/format'
 import { IMAGE_HINT, IMAGE_TYPES, fileProblem } from '../lib/files'
 import { btn, input } from '../lib/styles'
 
 const EMPTY_FORM = { title: '', eventDate: '', link: '', details: '' }
+const CAPTION_MAX = 2000 // matches the server
+const CAPTION_HINT = 'Write about the event: who can enter, team size, prizes, venue. Paste any links (https://…) and they become clickable.'
 const eventDay = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
 function PostFlyer({ open, onClose, onPosted }) {
@@ -100,8 +103,13 @@ function PostFlyer({ open, onClose, onPosted }) {
           </label>
         </div>
         <label className="block">
-          <span className="text-sm font-semibold">Details (optional)</span>
-          <textarea className={`${input} mt-1.5 min-h-24`} value={form.details} onChange={set('details')} maxLength={1000} placeholder="Who can enter, team size, prizes, venue…" />
+          <span className="flex items-baseline justify-between text-sm font-semibold">
+            Caption (optional)
+            <span className="text-xs font-normal text-muted">
+              {form.details.length}/{CAPTION_MAX}
+            </span>
+          </span>
+          <textarea className={`${input} mt-1.5 min-h-32`} value={form.details} onChange={set('details')} maxLength={CAPTION_MAX} placeholder={CAPTION_HINT} />
         </label>
         <div className="flex justify-end gap-2">
           <button type="button" onClick={close} className={btn.ghost}>
@@ -168,7 +176,9 @@ function Comments({ flyer, onCount }) {
                   <b className="truncate">{c.userName}</b>
                   <span className="shrink-0 text-xs text-muted">{timeAgo(c.createdAt)}</span>
                 </p>
-                <p className="text-sm break-words whitespace-pre-line">{c.body}</p>
+                <p className="text-sm break-words whitespace-pre-line">
+                  <LinkedText text={c.body} />
+                </p>
               </div>
               {(c.userId === user.id || user.role === 'admin') && (
                 <button onClick={() => remove(c)} className={btn.icon} aria-label={`Delete comment by ${c.userName}`}>
@@ -194,7 +204,31 @@ function FlyerCard({ flyer, union, startOpen = false, onChange, onDelete }) {
   const toast = useToast()
   const [showComments, setShowComments] = useState(startOpen)
   const [confirming, setConfirming] = useState(false)
-  const canDelete = flyer.authorId === user.id || user.role === 'admin'
+  const mine = flyer.authorId === user.id
+  const canDelete = mine || user.role === 'admin'
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState('')
+  const [savingCaption, setSavingCaption] = useState(false)
+
+  function startEdit() {
+    setDraft(flyer.details || '')
+    setEditing(true)
+  }
+
+  async function saveCaption(e) {
+    e.preventDefault()
+    setSavingCaption(true)
+    try {
+      const { flyer: f } = await api(`/flyers/${flyer.id}`, { method: 'PATCH', body: { details: draft.trim() } })
+      onChange({ details: f.details })
+      setEditing(false)
+      toast('Caption saved.')
+    } catch (err) {
+      toast(err.message, 'error')
+    } finally {
+      setSavingCaption(false)
+    }
+  }
 
   async function toggleLike() {
     const liked = flyer.likedByMe
@@ -267,7 +301,43 @@ function FlyerCard({ flyer, union, startOpen = false, onChange, onDelete }) {
             </a>
           )}
         </div>
-        {flyer.details && <p className="mt-2 text-sm break-words whitespace-pre-line">{flyer.details}</p>}
+        {editing ? (
+          <form onSubmit={saveCaption} className="mt-2">
+            <textarea
+              className={`${input} min-h-32`}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              maxLength={CAPTION_MAX}
+              placeholder={CAPTION_HINT}
+              aria-label="Caption"
+              autoFocus
+            />
+            <div className="mt-2 flex items-center justify-end gap-2">
+              <span className="mr-auto text-xs text-muted">
+                {draft.length}/{CAPTION_MAX}
+              </span>
+              <button type="button" onClick={() => setEditing(false)} className={btn.ghost}>
+                Cancel
+              </button>
+              <button className={btn.primary} disabled={savingCaption}>
+                {savingCaption ? 'Saving…' : 'Save caption'}
+              </button>
+            </div>
+          </form>
+        ) : (
+          <>
+            {flyer.details && (
+              <div className="mt-2">
+                <Caption text={flyer.details} />
+              </div>
+            )}
+            {mine && (
+              <button onClick={startEdit} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-violet-500">
+                <Pencil size={14} /> {flyer.details ? 'Edit caption' : 'Add a caption'}
+              </button>
+            )}
+          </>
+        )}
       </div>
 
       <footer className="mt-3 flex flex-wrap items-center gap-1 border-t border-line px-3 py-2">

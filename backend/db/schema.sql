@@ -297,7 +297,7 @@ CREATE TABLE IF NOT EXISTS flyer (
   id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   author_id   INT UNSIGNED NOT NULL,
   title       VARCHAR(150) NOT NULL,
-  details     VARCHAR(1000) NOT NULL DEFAULT '',
+  details     VARCHAR(2000) NOT NULL DEFAULT '', -- caption; links in it are shown as clickable
   event_date  DATE NULL,
   link        VARCHAR(500) NULL,
   image_name  VARCHAR(80) NOT NULL,

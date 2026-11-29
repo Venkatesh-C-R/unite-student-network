@@ -57,6 +57,28 @@ test('anyone signed in can post a flyer photo; it needs a real PNG or JPG', asyn
   assert.equal(img.headers['content-type'], 'image/png')
 })
 
+test('a caption can be up to 2000 characters, and only the author can edit it later', async () => {
+  const author = await signedIn(app, { programmeId: P.MCA })
+  const other = await signedIn(app, { programmeId: P.BE_CSE })
+  const admin = await signedIn(app, { role: 'admin' })
+
+  const long = `Register at https://example.org/form. ${'x'.repeat(1950)}`
+  const ok = await post(author, { details: long })
+  assert.equal(ok.status, 201, JSON.stringify(ok.body))
+  assert.equal(ok.body.flyer.details, long)
+  assert.equal((await post(author, { details: 'x'.repeat(2001) })).status, 400)
+
+  const fid = ok.body.flyer.id
+  const caption = 'Teams of 4. Details: https://example.org/rules'
+  assert.equal((await other.agent.patch(`/api/flyers/${fid}`).send({ details: caption })).status, 403)
+  assert.equal((await admin.agent.patch(`/api/flyers/${fid}`).send({ details: caption })).status, 403)
+  const edit = await author.agent.patch(`/api/flyers/${fid}`).send({ details: `  ${caption}  ` })
+  assert.equal(edit.status, 200, JSON.stringify(edit.body))
+  assert.equal(edit.body.flyer.details, caption)
+  assert.equal((await author.agent.patch(`/api/flyers/${fid}`).send({ details: 'x'.repeat(2001) })).status, 400)
+  assert.equal((await author.agent.patch('/api/flyers/999999').send({ details: caption })).status, 404)
+})
+
 test('likes count once per person and can be undone', async () => {
   const author = await signedIn(app, { programmeId: P.BE_CSE })
   const fan = await signedIn(app, { programmeId: P.MCA })

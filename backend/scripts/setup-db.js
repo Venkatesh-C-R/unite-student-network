@@ -54,6 +54,7 @@ export async function setupDatabase({ reset = false } = {}) {
     await conn.query('ALTER TABLE email_otp MODIFY email VARCHAR(30) CHARACTER SET ascii NOT NULL')
     await conn.query(`ALTER TABLE evidence MODIFY mime_type ENUM('application/pdf','image/png','image/jpeg') NOT NULL`)
     await conn.query(`ALTER TABLE flyer MODIFY image_type ENUM('image/png','image/jpeg') NOT NULL`)
+    await conn.query(`ALTER TABLE flyer MODIFY details VARCHAR(2000) NOT NULL DEFAULT ''`)
     await conn.query('ALTER TABLE activity_log MODIFY id INT UNSIGNED NOT NULL AUTO_INCREMENT')
   } finally {
     await conn.end()

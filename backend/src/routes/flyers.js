@@ -11,6 +11,9 @@ import { requireUser } from '../middleware/auth.js'
 
 // Event flyers: anyone signed in can post a photo of a flyer; everyone can like it,
 // comment on it and share it with their union.
+// The caption: who can enter, prizes, venue, and any links (the website shows links as clickable)
+const CAPTION_MAX = 2000
+
 export const flyersRouter = Router()
 flyersRouter.use(requireUser)
 
@@ -77,7 +80,7 @@ flyersRouter.post('/', flyerUpload, async (req, res) => {
     const body = z
       .object({
         title: text(150, 3),
-        details: text(1000).default(''),
+        details: text(CAPTION_MAX).default(''),
         eventDate: optional(z.iso.date({ message: 'Pick a valid event date.' })),
         link: optional(httpUrl),
       })
@@ -182,6 +185,18 @@ flyersRouter.post('/:id/share', async (req, res) => {
   )
   await logActivity(req, 'flyer_shared', { targetType: 'flyer', targetId: flyerId, details: `with ${union.name}` })
   res.status(201).json({ union })
+})
+
+// The author can change the caption after posting
+flyersRouter.patch('/:id', async (req, res) => {
+  const { id: flyerId } = z.object({ id }).parse(req.params)
+  const { details } = z.object({ details: text(CAPTION_MAX) }).parse(req.body)
+  const f = await one('SELECT author_id FROM flyer WHERE id = ?', [flyerId])
+  if (!f) throw notFound('This flyer was removed or does not exist.')
+  if (f.author_id !== req.user.id) throw forbidden('Only the person who posted this flyer can edit its caption.')
+  await pool.query('UPDATE flyer SET details = ? WHERE id = ?', [details, flyerId])
+  await logActivity(req, 'flyer_edited', { targetType: 'flyer', targetId: flyerId })
+  res.json({ flyer: await getFlyer(flyerId, req.user.id) })
 })
 
 // The author can delete their flyer; an admin can remove any flyer (the author is told)
