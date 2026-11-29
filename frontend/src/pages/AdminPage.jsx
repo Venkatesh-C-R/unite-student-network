@@ -135,7 +135,7 @@ function ReportsTab({ onChanged }) {
                 Reported by {r.reporterName} · {timeAgo(r.createdAt)}
                 {r.status === 'resolved' && ` · resolved by ${r.resolvedByName || 'an admin'} ${timeAgo(r.resolvedAt)}`}
               </p>
-              <div className="mt-4 flex flex-wrap justify-end gap-2">
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
                 <Link to={`/students/${r.reportedId}`} className={`${btn.ghost} px-4 py-2`}>
                   View profile
                 </Link>

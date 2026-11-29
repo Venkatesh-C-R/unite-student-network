@@ -246,15 +246,15 @@ export default function GroupsPage() {
           </div>
         </div>
         {isStudent && (
-          <dl className="relative mt-6 grid grid-cols-3 gap-3">
+          <dl className="relative mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {[
               ['My union', mine ? mine.groups[0]?.name || 'None yet' : '–', Users],
               ['Requests to review', mine ? ownerInbox : '–', Inbox],
               ['Points (my union)', mine ? formatPoints(totalPoints) : '–', Trophy],
-            ].map(([label, value, Icon]) => (
-              <div key={label} className="rounded-2xl bg-violet-500/10 p-3 sm:p-4">
-                <dt className="flex items-center gap-1.5 text-[11px] text-muted sm:text-xs">
-                  <Icon size={13} /> {label}
+            ].map(([label, value, Icon], i) => (
+              <div key={label} className={`min-w-0 rounded-2xl bg-violet-500/10 p-3 sm:p-4 ${i === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
+                <dt className="flex items-start gap-1.5 text-xs leading-snug text-muted">
+                  <Icon size={13} className="mt-0.5 shrink-0" /> {label}
                 </dt>
                 <dd className="mt-1 truncate font-display text-2xl font-bold" title={String(value)}>{value}</dd>
               </div>

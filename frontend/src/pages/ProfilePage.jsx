@@ -35,7 +35,7 @@ function InterestInput({ value, onChange, suggestions }) {
         {value.map((i) => (
           <span key={i} className="bg-gradient-brand inline-flex items-center gap-1 rounded-full py-1 pr-1.5 pl-3 text-xs font-semibold text-white">
             {i}
-            <button type="button" onClick={() => onChange(value.filter((x) => x !== i))} className="rounded-full p-0.5 hover:bg-white/20" aria-label={`Remove ${i}`}>
+            <button type="button" onClick={() => onChange(value.filter((x) => x !== i))} className="relative rounded-full p-0.5 before:absolute before:-inset-2.5 before:content-[''] hover:bg-white/20" aria-label={`Remove ${i}`}>
               <X size={12} />
             </button>
           </span>

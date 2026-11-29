@@ -19,3 +19,12 @@ npm run lint    # oxlint
 - `src/api.js`: the one function that talks to the API
 - `src/data.js`: text and tables for the landing page
 - `public/downloads/`: the documents offered on the landing page
+
+## Phones
+
+Signed-in screens use a top bar on laptops and a bottom tab bar on phones (under 768 px wide). When you change a screen, check it at 375 px wide:
+
+- Nothing should scroll sideways. Rows of filter buttons scroll sideways on their own instead of wrapping (`no-scrollbar` in `src/index.css`).
+- Dialogs use `Dialog` in `src/components/app/kit.jsx`, which stays within the screen even when the content holds a long word or name.
+- Buttons and links should be at least about 40 px tall, or have a larger invisible tap area.
+- Text fields show focus with their own border and ring. The global focus outline is in Tailwind's base layer, so `outline-none` on a field takes effect.

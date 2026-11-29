@@ -10,4 +10,4 @@ export const btn = {
 }
 
 export const input =
-  'w-full rounded-md border border-line bg-[var(--bg)] px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted focus:border-violet-400'
+  'w-full rounded-md border border-line bg-[var(--bg)] px-4 py-3 text-ink outline-none transition-[border-color,box-shadow] placeholder:text-muted focus:border-violet-400 focus:ring-2 focus:ring-violet-400/25'

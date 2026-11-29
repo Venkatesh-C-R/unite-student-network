@@ -76,11 +76,12 @@ export function Dialog({ open, onClose, title, children }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
+  // grid-cols-[minmax(0,1fr)]: long unbreakable content (an event name) cannot widen the dialog past a phone screen
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[85] grid place-items-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[85] grid grid-cols-[minmax(0,1fr)] place-items-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -95,7 +96,7 @@ export function Dialog({ open, onClose, title, children }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="relative my-8 w-full max-w-md rounded-3xl bg-surface-strong p-6 shadow-2xl sm:p-7"
+            className="relative my-8 w-full max-w-md min-w-0 rounded-3xl bg-surface-strong p-5 shadow-2xl sm:p-7"
           >
             <div className="mb-4 flex items-start justify-between gap-4">
               <h2 className="font-display text-xl font-bold">{title}</h2>
