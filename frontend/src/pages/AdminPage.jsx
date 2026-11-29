@@ -390,6 +390,7 @@ const ACTION_LABEL = {
   flyer_posted: 'Posted a flyer',
   flyer_shared: 'Shared a flyer',
   flyer_deleted: 'Deleted own flyer',
+  flyer_edited: 'Edited a flyer caption',
   flyer_removed: 'Removed a flyer',
 }
 
