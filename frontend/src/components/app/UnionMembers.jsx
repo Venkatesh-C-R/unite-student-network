@@ -69,16 +69,16 @@ export default function UnionMembers({ group }) {
             )}
           </div>
         </div>
-        <div className="flex shrink-0 gap-2">
-          <label className="relative block md:w-64">
+        <div className="flex gap-2 md:shrink-0">
+          <label className="relative block min-w-0 flex-1 md:w-64 md:flex-none">
             <span className="sr-only">Search members</span>
             <Search size={16} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or roll no." className={`${input} py-2 pl-10 text-sm`} />
           </label>
-          <label className="relative block">
+          <label className="relative block w-32 shrink-0 sm:w-auto">
             <span className="sr-only">Sort members</span>
             <ArrowDownUp size={15} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
-            <select value={sort} onChange={(e) => setSort(e.target.value)} className={`${input} w-auto py-2 pl-9 text-sm`}>
+            <select value={sort} onChange={(e) => setSort(e.target.value)} className={`${input} py-2 pl-9 text-sm sm:w-auto`}>
               {SORTS.map(([k, label]) => (
                 <option key={k} value={k}>
                   {label}
@@ -96,12 +96,12 @@ export default function UnionMembers({ group }) {
           <table className="w-full text-left text-sm">
             <thead className="text-xs text-muted">
               <tr className="border-b border-line">
-                <th className="px-5 py-3 font-semibold">Name</th>
+                <th className="py-3 pr-2 pl-4 font-semibold sm:px-5">Name</th>
                 <th className="hidden px-3 py-3 font-semibold md:table-cell">Member since</th>
                 <th className="hidden px-3 py-3 font-semibold lg:table-cell">Joined UNITE</th>
                 <th className="hidden px-3 py-3 font-semibold sm:table-cell">Programme</th>
-                <th className="px-3 py-3 font-semibold">Role</th>
-                <th className="px-5 py-3">
+                <th className="px-2 py-3 font-semibold sm:px-3">Role</th>
+                <th className="py-3 pr-3 pl-1 sm:px-5">
                   <span className="sr-only">Profile</span>
                 </th>
               </tr>
@@ -112,7 +112,7 @@ export default function UnionMembers({ group }) {
                 const RoleIcon = role.icon
                 return (
                   <tr key={m.id} className="border-b border-line transition-colors last:border-0 hover:bg-[var(--bg-2)]">
-                    <td className="px-5 py-3">
+                    <td className="py-3 pr-2 pl-4 sm:px-5">
                       <div className="flex items-center gap-3">
                         <Avatar name={m.name} size={38} color={programmeColor(m.programmeId)} />
                         <div className="min-w-0">
@@ -129,12 +129,12 @@ export default function UnionMembers({ group }) {
                     <td className="hidden px-3 py-3 sm:table-cell">
                       <ProgrammeChip id={m.programmeId} level={m.programmeLevel} name={m.programmeName} />
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="px-2 py-3 sm:px-3">
                       <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${role.cls}`}>
                         <RoleIcon size={13} /> {role.label}
                       </span>
                     </td>
-                    <td className="px-5 py-3 text-right">
+                    <td className="py-3 pr-3 pl-1 text-right sm:px-5">
                       <Link
                         to={`/students/${m.id}`}
                         className="inline-grid h-9 w-9 place-items-center rounded-full text-muted hover:bg-[var(--bg-2)] hover:text-ink"

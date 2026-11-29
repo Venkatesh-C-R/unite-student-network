@@ -8,7 +8,7 @@ import { Logo } from './ui'
 const EMAIL_RE = /^\d{2}[a-z]{1,3}\d{2,4}@psgtech\.ac\.in$/i
 
 const inputBox =
-  'flex items-center gap-3 rounded-2xl border border-line bg-[var(--bg)] px-4 transition-colors focus-within:border-violet-400'
+  'flex items-center gap-3 rounded-2xl border border-line bg-[var(--bg)] px-4 transition-[border-color,box-shadow] focus-within:border-violet-400 focus-within:ring-2 focus-within:ring-violet-400/25'
 const inputEl = 'w-full bg-transparent py-3 text-ink outline-none placeholder:text-muted/60'
 const primary = 'bg-gradient-brand mt-5 w-full rounded-2xl py-3.5 font-semibold text-white disabled:opacity-60'
 
@@ -140,7 +140,7 @@ export default function SignInModal({ open, onClose, onSignedIn }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[80] grid place-items-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] grid grid-cols-[minmax(0,1fr)] place-items-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

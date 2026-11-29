@@ -126,10 +126,18 @@ export default function AppShell({ theme, onToggleTheme }) {
             <NavLink
               key={to}
               to={to}
-              className={({ isActive }) => `flex flex-col items-center gap-1 py-2.5 text-[10px] font-medium ${isActive ? 'text-violet-500' : 'text-muted'}`}
+              className={({ isActive }) =>
+                `relative flex min-w-0 flex-col items-center gap-1 pt-2.5 pb-2 text-[10px] font-medium transition-colors ${isActive ? 'font-semibold text-violet-500' : 'text-muted active:text-ink'}`
+              }
             >
-              <Icon size={20} />
-              {label}
+              {({ isActive }) => (
+                <>
+                  {/* A bar along the top edge marks the current tab, so it reads at a glance */}
+                  <span className={`absolute inset-x-3 top-0 h-0.5 rounded-full bg-violet-500 transition-opacity ${isActive ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true" />
+                  <Icon size={20} strokeWidth={isActive ? 2.4 : 2} aria-hidden="true" />
+                  <span className="tracking-tight whitespace-nowrap">{label}</span>
+                </>
+              )}
             </NavLink>
           ))}
         </nav>

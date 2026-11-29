@@ -92,10 +92,13 @@ html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-:focus-visible {
-  outline: 2px solid #d8352e;
-  outline-offset: 3px;
-  border-radius: 4px;
+/* In the base layer so a field's own focus style (outline-none plus a border) wins over this ring */
+@layer base {
+  :focus-visible {
+    outline: 2px solid #d8352e;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
 /* Readable red on dark panels */
@@ -106,3 +109,7 @@ html.lenis body { height: auto; }
 .wordmark { color: #bb2525; letter-spacing: 0.08em; text-transform: uppercase; }
 [data-theme="dark"] .wordmark { color: #e9d8b4; }
 .nav-red .wordmark { color: #fffaf0; }
+
+/* Sideways-scrolling tab rows on phones: keep the swipe, hide the bar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

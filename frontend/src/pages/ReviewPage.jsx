@@ -257,7 +257,7 @@ export default function ReviewPage() {
 
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <LayoutGroup id="review-tabs">
-          <div role="tablist" className="glass inline-flex self-start rounded-full p-1">
+          <div role="tablist" className="glass no-scrollbar inline-flex max-w-full self-start overflow-x-auto rounded-full p-1">
             {TABS.map(([key, label]) => {
               const active = !q && tab === key
               return (
@@ -270,7 +270,7 @@ export default function ReviewPage() {
                     setQuery('')
                     setTab(key)
                   }}
-                  className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active ? 'text-white' : 'text-muted hover:text-ink'}`}
+                  className={`relative shrink-0 rounded-full px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors sm:px-4 ${active ? 'text-white' : 'text-muted hover:text-ink'}`}
                 >
                   {active && <motion.span layoutId="review-pill" className="bg-gradient-brand absolute inset-0 rounded-full" />}
                   <span className="relative flex items-center gap-1.5">
@@ -289,7 +289,7 @@ export default function ReviewPage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Claim ID (${kind === 'solo' ? soloRef(7) : claimRef(7)}), student or event`}
+            placeholder={`${kind === 'solo' ? soloRef(7) : claimRef(7)}, student or event`}
             className={`${input} py-2.5 pl-11`}
           />
         </label>

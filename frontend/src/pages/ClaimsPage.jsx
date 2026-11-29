@@ -612,14 +612,14 @@ export default function ClaimsPage() {
         </dl>
       </section>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Status">
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Status">
         {FILTERS.map(([key, label]) => (
           <button
             key={key}
             role="tab"
             aria-selected={filter === key}
             onClick={() => setFilter(key)}
-            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${filter === key ? 'bg-gradient-brand text-white' : 'glass text-muted hover:text-ink'}`}
+            className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition ${filter === key ? 'bg-gradient-brand text-white' : 'glass text-muted hover:text-ink'}`}
           >
             {label}
           </button>
