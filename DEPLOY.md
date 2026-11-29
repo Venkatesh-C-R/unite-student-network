@@ -173,10 +173,11 @@ If a key or password ever leaks, delete it at the provider and make a new one (r
 
 ```bash
 sudo cp /opt/unite/deploy/backup.sh /usr/local/bin/unite-backup && sudo chmod 700 /usr/local/bin/unite-backup
-sudo crontab -e      # add:  30 2 * * * /usr/local/bin/unite-backup
+echo '0 21 * * * root /usr/local/bin/unite-backup >> /var/log/unite-backup.log 2>&1' | sudo tee /etc/cron.d/unite-backup
+sudo /usr/local/bin/unite-backup   # run once now to check it works
 ```
 
-This keeps 14 days of database dumps and uploads in `/var/backups/unite`. Uploads are saved as one folder per day (`uploads/YYYY-MM-DD`), but a file that hasn't changed is not copied again: rsync hard-links it to the day before. So 14 days of backups take about the space of **one** copy of the uploads plus the files added in those days. Photos and PDFs don't compress, so 14 full copies would need 14 times the space and fill the disk early.
+Server clocks are usually UTC, so `0 21 * * *` is 2:30 am in India; change the time to suit your time zone. This keeps 14 days of database dumps and uploads in `/var/backups/unite`. Uploads are saved as one folder per day (`uploads/YYYY-MM-DD`), but a file that hasn't changed is not copied again: rsync hard-links it to the day before. So 14 days of backups take about the space of **one** copy of the uploads plus the files added in those days. Photos and PDFs don't compress, so 14 full copies would need 14 times the space and fill the disk early.
 
 Uploads stay small: photos are shrunk to about 0.5–1 MB each when they arrive and PDFs are capped at 3 MB, so about 0.8 MB per file on average. With the uploads and their backups on one disk, keep the uploads under about half of the free space (for example about 90 GB, roughly 100,000 files, on Oracle's 200 GB) and watch `df -h`.
 

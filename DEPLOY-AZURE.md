@@ -2,6 +2,19 @@
 
 This guide runs UNITE for about a year at little or no cost using **Azure for Students** (no card needed). It follows [DEPLOY.md](DEPLOY.md) (the Oracle guide) but runs the database on Azure's managed MySQL instead of on the server.
 
+## Quickest setup: everything on one server
+
+The live site (<https://unitepsg.duckdns.org>) uses this simpler setup, which takes about an hour:
+
+- **Account:** an Azure free trial ($200 credit for 30 days, with a spending limit, so the card is not charged) or Azure for Students.
+- **Server:** one VM, **Standard B2s v2** (2 vCPUs, 8 GB), **Ubuntu Server 24.04**, Central India, 64 GB Premium SSD, static public IP. Inbound ports 22, 80 and 443 only.
+- **Install:** follow [DEPLOY.md](DEPLOY.md) steps 3 to 8 exactly. MySQL runs on the VM, so `DB_SSL` is not needed, and nothing else in this guide (managed MySQL, private network, data disk) applies.
+- **Address:** a free DuckDNS name pointing at the static IP; `certbot --nginx --redirect` gives HTTPS and turns plain HTTP into a redirect.
+- **Backups:** the server clock is UTC, so `0 21 * * *` runs the nightly backup at 2:30 am India time (see DEPLOY.md step 7).
+- **When the trial credit ends:** move to Azure for Students, resize the VM to B1s, or move to Oracle or a college server (copy the database dump and the uploads folder).
+
+The rest of this guide describes the alternative with Azure's managed MySQL.
+
 ```
 students ──HTTPS──► VM (Ubuntu, B1s)                    Azure Database for MySQL (B1ms)
                      ├── nginx: website + /api/ ──► Node API ──TLS, private network──► database "unite"

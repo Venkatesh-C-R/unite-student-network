@@ -6,6 +6,8 @@ Students form a union, which is a team of up to six with at most one person from
 
 Students can also send on-duty (OD) requests: they upload the OD letter and send it to their HOD, tutor or other faculty by email, and it is approved once every one of them accepts.
 
+**Live:** <https://unitepsg.duckdns.org>. It runs on one Microsoft Azure server (see [DEPLOY-AZURE.md](DEPLOY-AZURE.md#quickest-setup-everything-on-one-server)).
+
 The code is in two parts:
 
 - `frontend/` is the website, built with React, Vite and Tailwind. It runs on port 5173.
