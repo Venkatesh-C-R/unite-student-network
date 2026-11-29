@@ -58,7 +58,7 @@ export default function Downloads() {
   return (
     <section id="downloads" className="relative px-5 py-28">
       <div className="relative mx-auto max-w-6xl">
-        <SectionHeading title={<>Download the <span className="text-gradient">project files</span></>}>
+        <SectionHeading title="Project files">
           The abstract, design document, diagrams and quick guides for UNITE. Preview them here or download a copy.
         </SectionHeading>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -73,7 +73,6 @@ export default function Downloads() {
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                   className="glass group relative flex h-full flex-col overflow-hidden rounded-3xl p-6"
                 >
-                  <div className="bg-gradient-brand pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-40" />
                   <div className="flex items-start justify-between">
                     <span className="grid h-12 w-12 place-items-center rounded-2xl bg-violet-500/15 text-violet-600 dark:text-violet-400">
                       <Icon size={22} />

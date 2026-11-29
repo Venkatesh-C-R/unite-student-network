@@ -16,7 +16,6 @@ export default function Hero({ onSignIn }) {
         <div>
           <h1 className="wordmark text-5xl font-bold sm:text-6xl">UNITE</h1>
           <p className="mt-3 text-lg font-semibold sm:text-xl">Students of all programmes, unite!</p>
-          <p className="mt-1 text-sm font-semibold tracking-wide text-muted uppercase">Six programmes. One union. Forward!</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button onClick={onSignIn} className={btnPrimary}>
               Get started <ArrowRight size={18} />

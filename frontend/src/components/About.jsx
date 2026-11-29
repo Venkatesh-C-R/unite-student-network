@@ -1,4 +1,4 @@
-import { animate, motion, useInView } from 'framer-motion'
+import { animate, useInView } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { PROGRAMMES } from '../data'
@@ -43,25 +43,24 @@ const AFTER = [
 
 export default function About() {
   return (
-    <section id="about" className="relative px-5 py-28">
+    <section id="about" className="relative px-5 py-24">
       <div className="relative mx-auto max-w-6xl">
-        <SectionHeading title={<>Great ideas happen <span className="text-gradient">between</span> disciplines</>}>
+        <SectionHeading title="Great ideas happen between disciplines">
           Most student teams are built from one classroom. UNITE helps you meet people from other programmes and build
           teams that bring different skills to the table.
         </SectionHeading>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {STATS.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.08}>
-              <div className="glass rounded-3xl p-6 text-center">
-                <p className="text-gradient font-display text-5xl font-bold">
-                  <Counter to={s.value} />
-                </p>
-                <p className="mt-2 text-sm text-muted">{s.label}</p>
-              </div>
-            </Reveal>
+        {/* The rules in numbers, as one ruled row rather than four boxes */}
+        <dl className="grid grid-cols-2 gap-y-6 border-y border-line py-6 lg:grid-cols-4">
+          {STATS.map((s) => (
+            <div key={s.label} className="px-2 text-center">
+              <dd className="font-display text-4xl font-bold tabular-nums">
+                <Counter to={s.value} />
+              </dd>
+              <dt className="mt-1 text-sm text-muted">{s.label}</dt>
+            </div>
           ))}
-        </div>
+        </dl>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           <Reveal>
@@ -80,13 +79,8 @@ export default function About() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <motion.div
-              whileHover={{ y: -4 }}
-              className="glass h-full rounded-3xl p-8 shadow-[0_20px_80px_-30px_rgba(139,92,246,0.6)]"
-            >
-              <h3 className="mb-5 font-display text-xl font-semibold">
-                With <span className="text-gradient">UNITE</span>
-              </h3>
+            <div className="glass h-full rounded-3xl p-8">
+              <h3 className="mb-5 font-display text-xl font-semibold">With UNITE</h3>
               <ul className="space-y-4">
                 {AFTER.map((t) => (
                   <li key={t} className="flex gap-3">
@@ -97,7 +91,7 @@ export default function About() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           </Reveal>
         </div>
       </div>

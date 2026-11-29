@@ -51,7 +51,7 @@ export default function Playground() {
   return (
     <section id="playground" className="relative px-5 py-28">
       <div className="relative mx-auto max-w-6xl">
-        <SectionHeading title={<>The <span className="text-gradient">six-programme</span> rule, live</>}>
+        <SectionHeading title="Try the six-programme rule">
           Build a demo group. UNITE accepts up to six students, and never two from the same programme — just like the
           real server will.
         </SectionHeading>
