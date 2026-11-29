@@ -94,7 +94,8 @@ export default function SignInModal({ open, onClose, onSignedIn }) {
   const submit = {
     signin: () =>
       run(async () => {
-        if (!/@psgtech\.ac\.in$/i.test(form.email.trim())) throw new Error('Use your PSG college email, like 26mx354@psgtech.ac.in.')
+        // Staff accounts may also be at psgias.ac.in (matches staffEmail in backend/src/config.js)
+        if (!/@(psgtech|psgias)\.ac\.in$/i.test(form.email.trim())) throw new Error('Use your PSG college email, like 26mx354@psgtech.ac.in.')
         const r = await api('/auth/otp', { method: 'POST', body: { email: form.email, purpose: 'login' } })
         setForm((f) => ({ ...f, otp: '' }))
         go('signin-code')

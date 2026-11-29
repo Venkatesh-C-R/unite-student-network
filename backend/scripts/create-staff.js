@@ -1,13 +1,14 @@
 // Create a faculty or admin account (they do not use student sign-up). They sign in by emailed code.
 // Usage: npm run staff -- --email umarani@psgtech.ac.in --name "Dr. V. Umarani" --role faculty
 import { parseArgs } from 'node:util'
+import { config } from '../src/config.js'
 import { pool } from '../src/db.js'
 
 const { values } = parseArgs({
   options: { email: { type: 'string' }, name: { type: 'string' }, role: { type: 'string', default: 'faculty' } },
 })
-if (!values.email || !values.name || !['faculty', 'admin'].includes(values.role) || !/@psgtech\.ac\.in$/i.test(values.email)) {
-  console.error('Usage: npm run staff -- --email you@psgtech.ac.in --name "Full Name" --role faculty|admin')
+if (!values.email || !values.name || !['faculty', 'admin'].includes(values.role) || !config.staffEmail.test(values.email)) {
+  console.error('Usage: npm run staff -- --email you@psgtech.ac.in (or @psgias.ac.in) --name "Full Name" --role faculty|admin')
   process.exit(1)
 }
 if (values.email.length > 30) {

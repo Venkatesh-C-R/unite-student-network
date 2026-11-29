@@ -22,6 +22,7 @@ Create a faculty or admin account (they do not use student sign-up):
 
 ```bash
 npm run staff -- --email someone@psgtech.ac.in --name "Dr. V. Umarani" --role faculty
+# Staff emails must end in @psgtech.ac.in or @psgias.ac.in (for faculty whose official address is at PSG IAS)
 ```
 
 After pulling new code, run `npm run db:setup` again. It changes existing tables in place and keeps your data.
