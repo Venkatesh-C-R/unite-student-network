@@ -507,12 +507,8 @@ function FacultyOd() {
   return (
     <div className="space-y-8">
       <section>
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">
-          OD requests
-        </h1>
-        <p className="mt-1 max-w-2xl text-muted">
-          Requests students sent to your email. Check the letter, then approve or reject. An OD is granted only when everyone it was sent to approves.
-        </p>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">OD requests</h1>
+        <p className="mt-1 max-w-2xl text-muted">Approved only when every faculty member it was sent to accepts.</p>
       </section>
 
       <div role="tablist" className="glass inline-flex rounded-full p-1">

@@ -573,28 +573,24 @@ export default function AdminPage() {
   return (
     <div className="space-y-8">
       <section>
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">
-          Admin
-        </h1>
-        <p className="mt-1 text-muted">Handle reports, manage roles, review activity and keep UNITE safe.</p>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Admin</h1>
       </section>
 
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {cards.map(([label, value, Icon, cls]) => {
+      {/* Site totals in one ruled row instead of six boxes; the number shows above its label */}
+      <dl className="grid grid-cols-3 gap-y-4 border-y border-line py-4 lg:grid-cols-6">
+        {cards.map(([label, value, , cls]) => {
           const content = (
             <>
-              <dt className="flex items-center gap-1.5 text-xs text-muted">
-                <Icon size={14} /> {label}
-              </dt>
-              <dd className={`mt-1 font-display text-2xl font-bold ${cls}`}>{value ?? '–'}</dd>
+              <dt className="text-xs text-muted">{label}</dt>
+              <dd className={`font-display text-2xl font-bold tabular-nums ${cls}`}>{value ?? '–'}</dd>
             </>
           )
           return label === 'Pending claims' ? (
-            <Link key={label} to="/review" className="glass rounded-2xl p-4 transition hover:border-violet-400/60">
+            <Link key={label} to="/review" className="flex flex-col-reverse justify-end hover:underline">
               {content}
             </Link>
           ) : (
-            <div key={label} className="glass rounded-2xl p-4">
+            <div key={label} className="flex flex-col-reverse justify-end">
               {content}
             </div>
           )
